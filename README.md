@@ -43,32 +43,32 @@ Open [http://localhost:3000](http://localhost:3000) — it redirects to `/dashbo
 
 ```
 student-dashboard/
-      app/
-     globals.css            # Global styles, skeleton animation, noise overlay
-      layout.tsx             # Root layout with font config
-       page.tsx               # Redirects to /dashboard
-       dashboard/
-        page.tsx           # Server Component — fetches Supabase data + Suspense
-           loading.tsx        # Full-page skeleton (Next.js loading convention)
-    components/
-         dashboard/
-       ├── BentoGrid.tsx      # Main layout wrapper (sidebar + content grid)
-       ├── Sidebar.tsx        # Collapsible sidebar + mobile bottom nav
-       ├── HeroTile.tsx       # Welcome tile with streak indicator
-       ├── CourseCard.tsx     # Individual course card (3D tilt, progress bar)
-       ├── CoursesGrid.tsx    # Renders course cards array with error banner
-       ├── ActivityTile.tsx   # GitHub-style contribution heatmap
-       ├── StatsTile.tsx      # Achievements, quick stats, recommended tiles
-       ├── CoursesSkeleton.tsx # Skeleton loader for Suspense boundary
-      └── DashboardSkeleton.tsx # Full dashboard skeleton for loading.tsx
-     lib/
-   ├── supabase.ts            # Supabase client + getCourses() server function
-   └── utils.ts               # cn(), activity data generator, course colors
-     types/
-   └── index.ts               # Course, NavItem, ActivityDay types
-    supabase-setup.sql         # Run this in Supabase SQL Editor to bootstrap DB
-     tailwind.config.ts         # Custom tokens: colors, fonts, keyframes, shadows
-     .env.local.example         # Environment variable template
+├── app/
+│   ├── globals.css            # Global styles, skeleton animation, noise overlay
+│   ├── layout.tsx             # Root layout with font config
+│   ├── page.tsx               # Redirects to /dashboard
+│   └── dashboard/
+│       ├── page.tsx           # Server Component — fetches Supabase data + Suspense
+│       └── loading.tsx        # Full-page skeleton (Next.js loading convention)
+├── components/
+│   └── dashboard/
+│       ├── BentoGrid.tsx      # Main layout wrapper (sidebar + content grid)
+│       ├── Sidebar.tsx        # Collapsible sidebar + mobile bottom nav
+│       ├── HeroTile.tsx       # Welcome tile with streak indicator
+│       ├── CourseCard.tsx     # Individual course card (3D tilt, progress bar)
+│       ├── CoursesGrid.tsx    # Renders course cards array with error banner
+│       ├── ActivityTile.tsx   # GitHub-style contribution heatmap
+│       ├── StatsTile.tsx      # Achievements, quick stats, recommended tiles
+│       ├── CoursesSkeleton.tsx # Skeleton loader for Suspense boundary
+│       └── DashboardSkeleton.tsx # Full dashboard skeleton for loading.tsx
+├── lib/
+│   ├── supabase.ts            # Supabase client + getCourses() server function
+│   └── utils.ts               # cn(), activity data generator, course colors
+├── types/
+│   └── index.ts               # Course, NavItem, ActivityDay types
+├── supabase-setup.sql         # Run this in Supabase SQL Editor to bootstrap DB
+├── tailwind.config.ts         # Custom tokens: colors, fonts, keyframes, shadows
+└── .env.local.example         # Environment variable template
 ```
 
 ---
@@ -105,4 +105,3 @@ If Supabase is not configured, the dashboard **still works** using built-in mock
 - **Framer Motion** — Spring physics, layout animations, `layoutId`
 - **Lucide React** — Dynamic icon rendering via `icon_name` field
 - **TypeScript** — Full type safety across all components
-
